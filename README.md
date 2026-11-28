@@ -1,5 +1,11 @@
 # Safe Branch Cleanup
 
+[![Tests](https://github.com/manthrix/safe-branch-cleanup/actions/workflows/test.yml/badge.svg)](https://github.com/manthrix/safe-branch-cleanup/actions/workflows/test.yml)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-Safe%20Branch%20Cleanup-blue?logo=github)](https://github.com/marketplace/actions/safe-branch-cleanup)
+[![Release](https://img.shields.io/github/v/release/manthrix/safe-branch-cleanup)](https://github.com/manthrix/safe-branch-cleanup/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen)
+
 A GitHub Action that deletes old branches — **but only when their work is fully merged**.
 
 GitHub's built-in "Automatically delete head branches" setting deletes a branch as soon as its
@@ -8,6 +14,27 @@ deletes long-lived branches such as `staging` or `develop` after a release pull 
 never cleans up branches that were merged before you turned it on.
 
 Safe Branch Cleanup checks each branch first and leaves anything it isn't sure about.
+
+![Example dry run: 8 branches, 3 would be deleted](docs/demo.svg)
+
+_Example dry run on a repository with 8 branches. Kept: `main` (default branch), `staging` (on the keep list), a
+branch with an open pull request, one whose pull request was closed without merging, and one
+that got new commits after its merge._
+
+## Why use this?
+
+|                                                          | GitHub's auto-delete setting | Safe Branch Cleanup |
+| -------------------------------------------------------- | :--------------------------: | :-----------------: |
+| Deletes a feature branch after its pull request merges   |              ✅              |         ✅          |
+| Keeps `staging` / `develop` after a release pull request |    ❌ (unless protected)     |         ✅          |
+| Cleans up branches merged before it was turned on        |              ❌              |         ✅          |
+| Handles squash and rebase merges                         |              ✅              |         ✅          |
+| Dry run to preview first                                 |              ❌              |         ✅          |
+
+- **Safe by default:** when in doubt, the branch stays.
+- **No dependencies:** one small Node.js script, easy to read before you trust it.
+- **Tested:** unit tests run on Node.js 20, 22 and 24 for every change.
+- **Undo is easy:** any deleted branch can be restored from its pull request page.
 
 ## What gets deleted
 
@@ -33,13 +60,13 @@ name: Branch cleanup
 
 on:
   pull_request:
-    types: [closed]          # after every merge
+    types: [closed] # after every merge
   schedule:
-    - cron: '47 21 * * 0'    # weekly sweep
+    - cron: "47 21 * * 0" # weekly sweep
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Only list what would be deleted'
+        description: "Only list what would be deleted"
         type: boolean
         default: true
 
@@ -62,16 +89,16 @@ jobs:
           dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
 ```
 
-Tip: run it once from the **Actions** tab with *dry run* ticked to see what it would delete.
+Tip: run it once from the **Actions** tab with _dry run_ ticked to see what it would delete.
 
 ## Inputs
 
-| Input           | Default                     | Meaning                                                                    |
-| --------------- | --------------------------- | -------------------------------------------------------------------------- |
-| `token`         | `${{ github.token }}`       | Token with `contents: write` and `pull-requests: read`.                    |
-| `base-branch`   | the repo's default branch   | Merged work must be inside this branch before its branch is deleted.       |
-| `keep-branches` | (none)                      | Names never deleted (comma, space or newline separated).                   |
-| `dry-run`       | `false`                     | `true` only lists what would be deleted.                                   |
+| Input           | Default                   | Meaning                                                              |
+| --------------- | ------------------------- | -------------------------------------------------------------------- |
+| `token`         | `${{ github.token }}`     | Token with `contents: write` and `pull-requests: read`.              |
+| `base-branch`   | the repo's default branch | Merged work must be inside this branch before its branch is deleted. |
+| `keep-branches` | (none)                    | Names never deleted (comma, space or newline separated).             |
+| `dry-run`       | `false`                   | `true` only lists what would be deleted.                             |
 
 The default branch and the base branch are always kept.
 
