@@ -97,6 +97,11 @@ Optional: `BASE_BRANCH`, `KEEP_BRANCHES`, and `GITHUB_API_URL` for GitHub Enterp
 npm test
 ```
 
+## Maintainer
+
+Maintained by [@Mr-Aman-Anuragi](https://github.com/Mr-Aman-Anuragi) (Aman Anuragi, Manthrix).
+Questions and ideas are welcome — please open an issue.
+
 ## License
 
 [MIT](LICENSE) © Manthrix Industries Private Limited. Security reports: see [SECURITY.md](SECURITY.md).
