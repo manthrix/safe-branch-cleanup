@@ -100,7 +100,7 @@ npm test
 ## Maintainer
 
 Maintained by [@Mr-Aman-Anuragi](https://github.com/Mr-Aman-Anuragi) (Aman Anuragi, Manthrix).
-Questions and ideas are welcome — please open an issue.
+Questions and ideas are welcome — please open an issue. Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
