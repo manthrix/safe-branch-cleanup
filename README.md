@@ -56,7 +56,7 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
-      - uses: manthrix/safe-branch-cleanup@v1
+      - uses: manthrix/safe-branch-cleanup@v1.0.0
         with:
           keep-branches: staging, develop
           dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
