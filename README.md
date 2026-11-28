@@ -36,6 +36,13 @@ that got new commits after its merge._
 - **Tested:** unit tests run on Node.js 20, 22 and 24 for every change.
 - **Undo is easy:** any deleted branch can be restored from its pull request page.
 
+## Used by
+
+- [manthrix.com](https://manthrix.com) (Manthrix Industries) — after every merge into `staging`
+  and as a weekly sweep.
+
+Using it too? Open an issue or pull request to add your project here.
+
 ## What gets deleted
 
 A branch is deleted **only when all of these are true**:
