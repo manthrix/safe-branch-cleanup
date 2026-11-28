@@ -1,0 +1,14 @@
+{
+  "name": "safe-branch-cleanup",
+  "version": "1.0.0",
+  "description": "GitHub Action that deletes only branches whose work is fully merged.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --no-warnings --test test/cleanup.test.js"
+  }
+}

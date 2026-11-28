@@ -1,0 +1,32 @@
+name: 'Safe Branch Cleanup'
+description: 'Deletes only branches whose work is fully merged. Never touches open PRs, unmerged work, protected or kept branches.'
+author: 'Manthrix'
+branding:
+  icon: 'git-branch'
+  color: 'red'
+
+inputs:
+  token:
+    description: 'GitHub token with contents: write and pull-requests: read.'
+    default: ${{ github.token }}
+  base-branch:
+    description: 'Branch that merged work must be inside. Default: the repository default branch.'
+    default: ''
+  keep-branches:
+    description: 'Branch names that are never deleted (comma, space or newline separated). The default and base branches are always kept.'
+    default: ''
+  dry-run:
+    description: 'When "true", only list what would be deleted.'
+    default: 'false'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Delete merged branches
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        BASE_BRANCH: ${{ inputs.base-branch }}
+        KEEP_BRANCHES: ${{ inputs.keep-branches }}
+        DRY_RUN: ${{ inputs.dry-run }}
+      run: node "$GITHUB_ACTION_PATH/src/cleanup.mjs"
